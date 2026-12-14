@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Tugas Kuliah</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <div>
+        <h1>To-Do List Tugas Kuliah</h1>
+        <p>Catat tugas, atur prioritas &amp; deadline, dan tandai yang sudah selesai.</p>
+      </div>
+      <span class="counter-pill" id="sisa-tugas">0 tersisa</span>
+    </header>
+
+    <form id="todo-form" class="todo-form" novalidate>
+      <div class="input-row">
+        <input type="text" id="todo-input" placeholder="Tulis nama tugas kuliah...">
+        <button type="submit" class="btn-tambah">Tambah</button>
+      </div>
+
+      <div class="matkul-row">
+        <label for="todo-matkul">Mata Kuliah:</label>
+        <input type="text" id="todo-matkul" placeholder="Nama mata kuliah...">
+      </div>
+
+      <div class="form-meta-row">
+        <div class="priority-row">
+          <span class="meta-title">Prioritas:</span>
+          <label class="radio-option">
+            <input type="radio" name="prioritas" value="Tinggi"> Tinggi
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="prioritas" value="Sedang" checked> Sedang
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="prioritas" value="Rendah"> Rendah
+          </label>
+        </div>
+
+        <div class="deadline-wrap">
+          <label for="todo-deadline">Deadline:</label>
+          <input type="date" id="todo-deadline">
+        </div>
+      </div>
+
+      <p id="form-error" class="form-error" aria-live="polite"></p>
+    </form>
+
+    <div class="toolbar">
+      <div class="filter-group" id="filter-group">
+        <button type="button" class="filter-btn active" data-filter="semua">Semua</button>
+        <button type="button" class="filter-btn" data-filter="aktif">Aktif</button>
+        <button type="button" class="filter-btn" data-filter="selesai">Selesai</button>
+      </div>
+      <button type="button" class="btn-clear" id="btn-clear-done">Hapus yang selesai</button>
+    </div>
+
+    <ul id="todo-list" class="todo-list"></ul>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
